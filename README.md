@@ -1,168 +1,112 @@
 # DeepSeek Monitor
 
+一个轻量的 Windows 桌面小工具，用于监控 DeepSeek API 账户余额，并根据余额变化估算 Token 用量。
+
 <div align="center">
-  <img src="resources/icon.png" width="120" alt="DeepSeek Monitor Logo" />
-  <br>
-  <strong>DeepSeek API 余额与 Token 用量实时监控桌面应用</strong>
-  <br>
-  <br>
+  <img src="resources/icon.png" width="120" alt="DeepSeek Monitor icon" />
+  <br />
+  <br />
   <img src="https://img.shields.io/badge/Electron-35.x-47848F?logo=electron&logoColor=white" alt="Electron" />
   <img src="https://img.shields.io/badge/React-19.x-61DAFB?logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <br>
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License" />
   <img src="https://img.shields.io/badge/platform-Windows-blue?logo=windows" alt="Windows" />
 </div>
 
-<br>
+## Preview
 
-## 截图
+![DeepSeek Monitor preview](ui-modern-preview.png)
 
-> *(稍后添加截图)*
+## Features
 
-## 功能
+- 账户余额监控：定时查询 DeepSeek API 余额。
+- Token 用量估算：根据余额变化估算 Token 消耗。
+- 今日与本月统计：快速查看近期使用情况。
+- 余额趋势图：用 ECharts 展示余额变化。
+- 系统托盘：关闭窗口后可在后台继续运行。
+- 低余额提醒：余额低于阈值时发送 Windows 通知。
+- 数据导出与清除：支持导出本地统计数据。
+- 现代小窗 UI：适合长期放在桌面边缘查看。
 
-- **余额实时监控** — 定时轮询 DeepSeek API，获取账户余额信息
-- **用量追踪** — 通过余额变化自动估算 Token 消耗，记录每次用量
-- **历史记录** — 按日/月汇总用量数据，支持历史查询
-- **趋势图表** — 使用 ECharts 展示余额和用量变化趋势
-- **低余额告警** — 余额低于设定阈值时弹出 Windows 原生通知
-- **系统托盘常驻** — 最小化到托盘，后台持续监控，托盘图标悬停显示余额
-- **自定义设置** — 可配置 API Key、轮询间隔、告警阈值等
-- **暗色主题** — 默认暗色主题，适配 Windows 11 视觉风格
+## Tech Stack
 
-## 技术栈
+- Electron
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- ECharts
+- electron-builder
 
-| 层级 | 技术 |
-|------|------|
-| **桌面框架** | Electron 35 |
-| **前端框架** | React 19 + TypeScript |
-| **构建工具** | Vite 6 |
-| **样式** | Tailwind CSS 4 |
-| **图表** | ECharts 5 + echarts-for-react |
-| **图标** | Lucide React |
-| **本地存储** | electron-store |
-| **打包** | electron-builder (NSIS 安装包 + 便携版) |
+## Requirements
 
-## 快速开始
-
-### 前置要求
-
+- Windows 10/11
 - Node.js 18+
 - npm 9+
 
-### 安装与运行
+## Development
 
 ```bash
-# 克隆仓库
-git clone https://github.com/<你的用户名>/deepseek-monitor.git
-cd deepseek-monitor
-
-# 安装依赖
 npm install
-
-# 开发模式运行
 npm run dev
 ```
 
-开发模式下，Vite 开发服务器运行在 `localhost:5173`，Electron 窗口自动加载该地址。
+开发模式会同时启动 Vite 和 Electron。
 
-### 构建
+## Build
 
 ```bash
-# 构建生产版本
 npm run build
-
-# 打包为安装包 + 便携版
 npm run dist:win
 ```
 
-构建产物位于 `dist-release/` 目录：
-- `DeepSeek Monitor Setup 1.0.0.exe` — NSIS 安装包
-- `DeepSeek Monitor-Portable-1.0.0-x64.exe` — 便携版（免安装）
+构建产物会输出到 `dist-release/`：
 
-## 使用说明
+- `DeepSeek Monitor Setup 1.0.0.exe`：安装版
+- `DeepSeek Monitor-Portable-1.0.0-x64.exe`：免安装便携版
 
-1. 启动应用后，在 **设置** 页面填入你的 DeepSeek API Key
-2. 应用自动开始轮询余额，每 5 分钟（默认）检查一次
-3. 在 **仪表盘** 页面查看当前余额、今日用量和趋势图表
-4. 在 **历史** 页面查看详细的用量记录
-5. 点击系统托盘图标可快速隐藏/显示窗口
-6. 托盘右键菜单支持「立即检查余额」和「退出」
+> 注意：如果没有代码签名证书，Windows 可能会提示“未知发布者”。这是未签名桌面应用的正常现象。
 
-## 数据流
+## Usage
 
-```
-DeepSeek API
-    ↕ 每 5 分钟轮询 GET /user/balance
-api-poller.ts
-    ↕ 计算余额变化 → 估算 Token 用量
-electron-store (本地持久化)
-    ↕ IPC 推送事件
-React 渲染进程 (UI 更新)
+1. 打开应用。
+2. 进入“设置”页面。
+3. 输入 DeepSeek API Key。
+4. 返回“概览”页面查看余额、今日用量、本月用量和余额趋势。
+5. 关闭窗口后，应用会根据设置最小化到系统托盘。
+
+## API
+
+本项目使用 DeepSeek 官方余额接口：
+
+```text
+GET https://api.deepseek.com/user/balance
 ```
 
-## API 参考
+项目不会上传你的 API Key。API Key 保存在本机 Electron 本地存储中。
 
-本项目使用 DeepSeek 官方 API 端点：
+## Project Structure
 
-- `GET https://api.deepseek.com/user/balance` — 查询账户余额
-
-响应格式：
-```json
-{
-  "balance_infos": [
-    {
-      "total_balance": 100.00,
-      "granted_balance": 50.00,
-      "topped_up_balance": 50.00
-    }
-  ]
-}
-```
-
-
-
-## 项目结构
-
-```
+```text
 deepseek-monitor/
-├── package.json
-├── vite.config.ts              # Vite 配置
-├── electron-builder.yml        # electron-builder 打包配置
-├── tsconfig.json               # 渲染进程 TS 配置
-├── tsconfig.node.json          # 主进程 TS 配置
-├── resources/                  # 图标资源
-│   ├── icon.ico
-│   ├── icon.png
-│   └── tray-icon.png
-├── src/
-│   ├── main/                   # Electron 主进程
-│   │   ├── index.ts            # 应用入口、单实例锁
-│   │   ├── window.ts           # BrowserWindow 管理
-│   │   ├── tray.ts             # 系统托盘
-│   │   ├── ipc-handlers.ts     # IPC 通信处理
-│   │   ├── api-poller.ts       # 定时轮询器
-│   │   ├── notification.ts     # 原生通知
-│   │   └── store.ts            # 本地持久化存储
-│   ├── preload/
-│   │   └── index.ts            # contextBridge 桥接
-│   ├── renderer/               # React 前端
-│   │   ├── components/
-│   │   │   ├── dashboard/      # 仪表盘组件
-│   │   │   ├── history/        # 历史记录组件
-│   │   │   ├── layout/         # 布局组件 (TitleBar, Sidebar)
-│   │   │   ├── settings/       # 设置页面组件
-│   │   │   └── shared/         # 通用组件
-│   │   ├── hooks/              # 自定义 Hooks
-│   │   └── lib/                # 工具函数
-│   └── shared/                 # 主进程/渲染进程共享
-│       ├── types.ts            # TypeScript 类型定义
-│       ├── ipc-channels.ts     # IPC 通道名常量
-│       └── pricing.ts          # 模型定价表
+├─ resources/              # 应用图标与托盘图标
+├─ src/
+│  ├─ main/                # Electron 主进程
+│  ├─ preload/             # contextBridge 桥接
+│  ├─ renderer/            # React 渲染进程
+│  └─ shared/              # 主进程与渲染进程共享类型/常量
+├─ electron-builder.yml    # 打包配置
+├─ package.json
+└─ vite.config.ts
 ```
+
+## Release
+
+建议不要把 `dist-release/` 直接提交到仓库。发布安装包时，请在 GitHub Releases 中上传：
+
+- `dist-release/DeepSeek Monitor Setup 1.0.0.exe`
+- `dist-release/DeepSeek Monitor-Portable-1.0.0-x64.exe`
 
 ## License
 
