@@ -1,0 +1,39 @@
+appId: com.deepseek.balance-monitor
+productName: DeepSeek Monitor
+copyright: Copyright 2026
+
+directories:
+  output: dist-release
+  buildResources: resources
+
+files:
+  - dist/**/*
+
+extraResources:
+  - from: resources/
+    to: .
+    filter:
+      - "*.png"
+      - "*.ico"
+
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: resources/icon.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DeepSeek Monitor
+
+portable:
+  artifactName: ${productName}-Portable-${version}-${arch}.${ext}
+
+publish: null
